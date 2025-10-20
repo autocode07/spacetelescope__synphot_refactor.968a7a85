@@ -65,12 +65,9 @@ def validate_totalflux(totalflux):
         Input is zero, negative, or not a number.
 
     """
-    if totalflux <= 0.0:
-        raise exceptions.SynphotError('Integrated flux is <= 0')
-    elif np.isnan(totalflux):
-        raise exceptions.SynphotError('Integrated flux is NaN')
-    elif np.isinf(totalflux):
-        raise exceptions.SynphotError('Integrated flux is infinite')
+    if not np.isfinite(totalflux) or totalflux <= 0:
+        raise exceptions.SynphotError(
+            'Total flux is zero, negative, or not a number')
 
 
 def validate_wavelengths(wavelengths):
