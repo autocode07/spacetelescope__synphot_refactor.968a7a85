@@ -229,7 +229,9 @@ class Observation(BaseSourceSpectrum):
 
     def taper(self, **kwargs):
         """Tapering is disabled."""
-        raise NotImplementedError('Observation cannot be tapered.')
+        raise exceptions.SynphotError(
+            'Tapering is not supported for Observation. '
+            'Apply tapering to the source spectrum before creating the observation.')
 
     def _validate_binned_wavelengths(self, wave):
         if wave is None:
